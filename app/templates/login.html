@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-section">
+    <div class="card form-card">
+        <p class="section-label">Авторизація</p>
+        <h2>Вхід у систему</h2>
+        <p class="muted">
+            Після входу головна сторінка відобразить вашу персональну студентську візитку.
+        </p>
+
+        {% if error %}
+            <div class="form-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('login') }}" class="auth-form">
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="student_user"
+                value="{{ form_data.username }}"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Не менше 6 символів"
+                required
+            >
+
+            <button type="submit" class="button primary full-width">Увійти</button>
+        </form>
+
+        <p class="form-note">
+            Демо-адміністратор:
+            <strong>admin / admin123</strong>
+        </p>
+        <p class="form-note">
+            Демо-студентка:
+            <strong>valeriia / 123456</strong>
+        </p>
+    </div>
+</section>
+{% endblock %}

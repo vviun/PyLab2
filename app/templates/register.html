@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-section">
+    <div class="card form-card register-card">
+        <p class="section-label">Реєстрація</p>
+        <h2>Створення персональної візитки</h2>
+        <p class="muted">
+            Під час реєстрації зберігаються не лише облікові дані, а й ваша студентська інформація.
+        </p>
+
+        {% if error %}
+            <div class="form-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('register') }}" class="auth-form">
+            <label for="username">Username</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                placeholder="student_01"
+                value="{{ form_data.username }}"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                placeholder="Не менше 6 символів"
+                required
+            >
+
+            <label for="full_name">Ім'я</label>
+            <input
+                id="full_name"
+                name="full_name"
+                type="text"
+                placeholder="Валерія В'юн"
+                value="{{ form_data.full_name }}"
+                required
+            >
+
+            <label for="group">Група</label>
+            <input
+                id="group"
+                name="group"
+                type="text"
+                placeholder="КН-723"
+                value="{{ form_data.group }}"
+                required
+            >
+
+            <label for="specialty">Спеціальність</label>
+            <input
+                id="specialty"
+                name="specialty"
+                type="text"
+                placeholder="ІСТ"
+                value="{{ form_data.specialty }}"
+                required
+            >
+
+            <label for="study_year">Рік навчання</label>
+            <input
+                id="study_year"
+                name="study_year"
+                type="number"
+                min="1"
+                max="6"
+                placeholder="3"
+                value="{{ form_data.study_year }}"
+                required
+            >
+
+            <p class="field-note">Нові акаунти створюються з роллю <strong>user</strong>.</p>
+
+            <button type="submit" class="button primary full-width">Зареєструватися</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

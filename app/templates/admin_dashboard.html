@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-grid">
+    <div class="card">
+        <p class="section-label">Admin dashboard</p>
+        <h2>Панель адміністратора</h2>
+        <p class="muted">
+            Адміністратор може переглянути зареєстровані облікові записи та пов'язані з ними студентські дані.
+        </p>
+        <p class="stats">Кількість користувачів: <strong>{{ users|length }}</strong></p>
+        <div class="action-row">
+            <a class="button primary" href="{{ url_for('home') }}">На головну</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <p class="section-label">Список користувачів</p>
+        <div class="table-wrap">
+            <table>
+                <caption>Таблиця 1 - Зареєстровані користувачі та студентські дані</caption>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Role</th>
+                        <th>Ім'я</th>
+                        <th>Група</th>
+                        <th>Спеціальність</th>
+                        <th>Рік</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.role.value }}</td>
+                            <td>
+                                {% if user.student_profile %}
+                                    {{ user.student_profile.full_name }}
+                                {% else %}
+                                    Немає даних
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.student_profile %}
+                                    {{ user.student_profile.group }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.student_profile %}
+                                    {{ user.student_profile.specialty }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if user.student_profile %}
+                                    {{ user.student_profile.study_year }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

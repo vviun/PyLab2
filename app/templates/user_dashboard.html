@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard-grid">
+    <div class="card">
+        <p class="section-label">User dashboard</p>
+        <h2>Кабінет користувача</h2>
+        <p class="muted">
+            Основний акцент застосунку перенесено на головну сторінку: саме там відображається персональна студентська візитка.
+        </p>
+        <div class="action-row">
+            <a class="button primary" href="{{ url_for('home') }}">Перейти на головну</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <p class="section-label">Дані акаунта</p>
+        {% if dashboard_user.student_profile %}
+            <ul class="feature-list">
+                <li>Ім'я: <strong>{{ dashboard_user.student_profile.full_name }}</strong>.</li>
+                <li>Група: <strong>{{ dashboard_user.student_profile.group }}</strong>.</li>
+                <li>Спеціальність: <strong>{{ dashboard_user.student_profile.specialty }}</strong>.</li>
+                <li>Рік навчання: <strong>{{ dashboard_user.student_profile.study_year }}</strong>.</li>
+            </ul>
+        {% else %}
+            <p class="muted">Для цього користувача студентські дані відсутні.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

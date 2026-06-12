@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title or app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div>
+                <p class="eyebrow">FastAPI Laboratory Work</p>
+                <h1 class="site-title">{{ app_name }}</h1>
+                <p class="site-subtitle">Лабораторна робота Валерії В'юн</p>
+            </div>
+            <nav class="nav">
+                <a href="{{ url_for('home') }}">Головна</a>
+                {% if current_user %}
+                    <form action="{{ url_for('logout') }}" method="post" class="inline-form">
+                        <button type="submit" class="link-button">Вийти</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('show_login') }}">Вхід</a>
+                    <a href="{{ url_for('show_register') }}">Реєстрація</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        <main class="content">
+            {% if flash %}
+                <div class="flash flash-{{ flash.category }}">{{ flash.message }}</div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>{{ app_description }}</p>
+            <span>Автор: Валерія В'юн</span>
+            <a href="/docs" target="_blank" rel="noreferrer">Swagger /docs</a>
+        </footer>
+    </div>
+</body>
+</html>

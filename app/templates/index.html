@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% if current_user %}
+<section class="hero">
+    <div class="card student-card personal-card">
+        <p class="section-label">Студентська візитка</p>
+        {% if current_user.student_profile %}
+            <h2 class="card-title">{{ current_user.student_profile.full_name }}</h2>
+            <p class="card-subtitle">Персональна картка авторизованого користувача</p>
+            <dl class="details">
+                <div>
+                    <dt>Група</dt>
+                    <dd>{{ current_user.student_profile.group }}</dd>
+                </div>
+                <div>
+                    <dt>Спеціальність</dt>
+                    <dd>{{ current_user.student_profile.specialty }}</dd>
+                </div>
+                <div>
+                    <dt>Рік навчання</dt>
+                    <dd>{{ current_user.student_profile.study_year }}</dd>
+                </div>
+            </dl>
+        {% else %}
+            <h2>Дані візитки відсутні</h2>
+            <p class="muted">
+                Для цього облікового запису ще не збережено студентські дані.
+                Нові користувачі додають їх під час реєстрації.
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="card info-card">
+        <p class="section-label">Обліковий запис</p>
+        <h2>{{ current_user.username }}</h2>
+        <ul class="feature-list">
+            <li>Роль у системі: <strong>{{ current_user.role.value }}</strong>.</li>
+            <li>Головна сторінка показує саме персональну картку поточного користувача.</li>
+            <li>Авторизація працює через сесію браузера.</li>
+        </ul>
+
+        <div class="action-row">
+            {% if current_user.role.value == "admin" %}
+                <a class="button secondary" href="{{ url_for('admin_dashboard') }}">Відкрити admin-сторінку</a>
+            {% else %}
+                <a class="button secondary" href="{{ url_for('user_dashboard') }}">Відкрити user-сторінку</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% else %}
+<section class="hero">
+    <div class="card student-card">
+        <p class="section-label">Ласкаво просимо</p>
+        <h2>Персональний сайт-візитка студента</h2>
+        <p class="muted">
+            Зареєструйтесь у застосунку, вкажіть своє ім'я, групу, спеціальність і рік навчання.
+            Після входу головна сторінка покаже вашу персональну студентську картку.
+        </p>
+        <div class="action-row">
+            <a class="button primary" href="{{ url_for('show_register') }}">Зареєструватися</a>
+            <a class="button secondary" href="{{ url_for('show_login') }}">Увійти</a>
+        </div>
+    </div>
+
+    <div class="card info-card">
+        <p class="section-label">Що вміє застосунок</p>
+        <ul class="feature-list">
+            <li>Реєстрація через HTML-форму з додатковими студентськими полями.</li>
+            <li>Вхід і вихід із системи через браузер.</li>
+            <li>Показ персональної студентської візитки на головній сторінці.</li>
+            <li>Проста рольова авторизація для `user` і `admin`.</li>
+        </ul>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

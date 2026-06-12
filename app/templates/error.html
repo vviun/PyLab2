@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="form-section">
+    <div class="card form-card">
+        <p class="section-label">Помилка {{ status_code }}</p>
+        <h2>{{ error_title }}</h2>
+        <p class="muted">{{ error_message }}</p>
+        <div class="action-row">
+            <a class="button primary" href="{{ url_for('home') }}">На головну</a>
+            {% if not current_user %}
+                <a class="button secondary" href="{{ url_for('show_login') }}">Увійти</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
